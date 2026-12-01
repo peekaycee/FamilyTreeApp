@@ -5,11 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import styles from '../auth.module.css'
 import { setSession } from '@/utils/session'
 import { createSupabaseBrowserClient } from '@/lib/supabase/supabaseClient'
+import { motion, AnimatePresence } from 'framer-motion'
 
 export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [redirecting, setRedirecting] = useState(false)
 
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -80,6 +82,19 @@ export default function Login() {
             )
           }
 
+
+          // Redirect immediately after establishing the browser session.
+          const target =
+            next ||
+            sessionStorage.getItem('auth:returnTo') ||
+            '/basic/homePage'
+
+          sessionStorage.removeItem('auth:returnTo')
+
+          pushToast('Login successful.', 'success')
+
+          setRedirecting(true)
+          router.replace(target)
           // =====================================================
           // FETCH ALL TENANT CONTENT CONCURRENTLY
           // =====================================================
@@ -317,17 +332,17 @@ export default function Login() {
 
       }
 
-      pushToast('Login successful.', 'success')
+      // pushToast('Login successful.', 'success')
 
-      // ✅ single source of truth
-      const target =
-        next ||
-        sessionStorage.getItem('auth:returnTo') ||
-        '/basic/homePage'
+      // // ✅ single source of truth
+      // const target =
+      //   next ||
+      //   sessionStorage.getItem('auth:returnTo') ||
+      //   '/basic/homePage'
 
-      sessionStorage.removeItem('auth:returnTo')
+      // sessionStorage.removeItem('auth:returnTo')
 
-      router.replace(target)
+      // router.replace(target)
 
     } catch (err: any) {
 
@@ -340,8 +355,52 @@ export default function Login() {
     }
   }
 
+  // return (
+  //   <section className={styles.authPage}>
+  //     <h1>Login</h1>
+
+  //     <form className={styles.form} onSubmit={handleSubmit}>
+  //       <input
+  //         type="text"
+  //         placeholder="Email"
+  //         value={email}
+  //         onChange={e => setEmail(e.target.value)}
+  //         autoFocus
+  //       />
+
+  //       <input
+  //         type="password"
+  //         placeholder="Password"
+  //         value={password}
+  //         onChange={e => setPassword(e.target.value)}
+  //       />
+
+  //       <button type="submit" disabled={loading}>
+  //         {loading ? 'Logging in…' : 'Login'}
+  //       </button>
+  //     </form>
+
+  //     <p className={styles.instruction}>
+  //       Don&apos;t have an account? <a href="/plans">Choose a plan | </a>
+  //       <a href="/password">Forgot password</a>
+  //     </p>
+  //   </section>
+  // )
+
+
   return (
-    <section className={styles.authPage}>
+  <AnimatePresence mode="wait">
+    <motion.section
+      key="login-page"
+      className={styles.authPage}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{
+        opacity: redirecting ? 0 : 1,
+        y: redirecting ? -12 : 0,
+      }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.35, ease: 'easeInOut' }}
+    >
       <h1>Login</h1>
 
       <form className={styles.form} onSubmit={handleSubmit}>
@@ -351,6 +410,7 @@ export default function Login() {
           value={email}
           onChange={e => setEmail(e.target.value)}
           autoFocus
+          disabled={loading || redirecting}
         />
 
         <input
@@ -358,9 +418,10 @@ export default function Login() {
           placeholder="Password"
           value={password}
           onChange={e => setPassword(e.target.value)}
+          disabled={loading || redirecting}
         />
 
-        <button type="submit" disabled={loading}>
+        <button type="submit" disabled={loading || redirecting}>
           {loading ? 'Logging in…' : 'Login'}
         </button>
       </form>
@@ -369,6 +430,8 @@ export default function Login() {
         Don&apos;t have an account? <a href="/plans">Choose a plan | </a>
         <a href="/password">Forgot password</a>
       </p>
-    </section>
-  )
+    </motion.section>
+  </AnimatePresence>
+)
+
 }

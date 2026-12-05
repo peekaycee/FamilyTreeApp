@@ -28,6 +28,56 @@ interface Child {
   name: string;
 }
 
+
+// Helper function
+const getGenerationTitle = (
+  generation: number | null,
+  role: string | null
+): string => {
+  const normalizedRole = role?.toLowerCase().trim();
+
+  const maleRoles = [
+    "grandfather",
+    "father",
+    "son",
+    "brother",
+    "uncle",
+    "nephew",
+    "cousin",
+    "husband",
+    "male",
+  ];
+
+  const femaleRoles = [
+    "grandmother",
+    "mother",
+    "daughter",
+    "sister",
+    "aunt",
+    "niece",
+    "wife",
+    "female",
+  ];
+
+  if (generation === null || generation <= 1) {
+    return role ?? "Family Member";
+  }
+
+  const isMale = maleRoles.includes(normalizedRole ?? "");
+  const isFemale = femaleRoles.includes(normalizedRole ?? "");
+
+  if (!isMale && !isFemale) {
+    return role ?? "Family Member";
+  }
+
+  const prefix = "great-".repeat(Math.max(0, generation - 2));
+
+  return `${prefix}grand${isMale ? "son" : "daughter"}`;
+};
+
+
+
+
 export default async function MemberPage({
   params,
 }: {
@@ -157,8 +207,11 @@ const member: FamilyMember = {
             <h1 className={styles.memberName}>{member.name}</h1>
 
             <div className={styles.badges}>
-              <span className={styles.roleBadge}>
+              {/* <span className={styles.roleBadge}>
                 {member.role ?? "No Role"}
+              </span> */}
+              <span className={styles.roleBadge}>
+                {getGenerationTitle(member.generation, member.role)}
               </span>
 
               <span className={styles.generationBadge}>

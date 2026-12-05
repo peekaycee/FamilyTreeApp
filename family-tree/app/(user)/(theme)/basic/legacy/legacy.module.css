@@ -120,17 +120,15 @@
 .nodeAvatar {
   width:48px; 
   height:48px; 
-  border-radius: 16px; 
-  background: var(--color-white); 
+  border-radius: 16px;  
   background-position: center;
   background-size: cover;
 }
-.nodeAvatarImg,
-.featureAvatarImg {
-  object-fit: contain;
+.nodeAvatarImg {
+  object-fit: cover;
   border: 1px solid rgba(0,0,0,0.05);
   box-shadow: 0 6px 18px rgba(0,0,0,0.05);
-  border-radius: 16px; 
+  border-radius: 16px;
   height: 100%;
 }
 .nodeMeta { 
@@ -167,8 +165,8 @@
   background-color: var(--color-accent);
 }
 .featureAvatar { 
-  width: fit-content; 
-  height: 75px; 
+  width: 150px; 
+  height: 150px; 
   flex-shrink: 0; 
   border-radius: 16px; 
   background: var(--color-white); 
@@ -176,8 +174,22 @@
   border: 1px solid rgba(0,0,0,0.05);
   box-shadow: 0 6px 18px rgba(0,0,0,0.05); 
 }
+.featureAvatar img {
+  object-fit: cover;
+  border-radius: 16px; 
+  height: 100%;
+  width: 100%;
+}
+.treeAside h4{
+  /* text-align: center; */
+  margin: 0.5rem 0;
+}
+.treeAside .muted{
+  color: var(--color-black);
+  margin: 0.15rem 0;
+}
 .featureCard p{
-  margin-bottom: 0.5rem;
+  margin: 0.5rem;
 }
 
 /* Timeline */
@@ -225,6 +237,8 @@
 
 /* Stories */
 .storiesSection { 
+  width: 100%;
+  height: auto;
   margin-top: 28px;
   padding: 0 5em 7em;
   color: var(--color-white);
@@ -234,25 +248,25 @@
   width: 100%;
   height: auto;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem; 
+  align-items: stretch;
+  justify-content: center;
+  gap: 2rem; 
   margin-top: 3em;
 }
-.storyCard { 
-  width: 48%;
-  height: 100%;
-  border-radius: 16px; 
+
+ .storyCard {
+  width: 45%;
+  height: auto;
+  flex: 0 0 45%;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow:
     0 0 8px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(255, 255, 255, 0.06); 
-  display: flex; 
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center; 
-  margin-bottom: 3em;
+  margin-bottom: 2em;
   transition: all 0.3s ease;
 }
 .storyCard:hover{
@@ -260,48 +274,96 @@
   box-shadow: 0 8px 24px rgba(0,0,0,0.1);
   transform: translateY(-4px);
 }
+
 .storyHero {
-  width: 100%;  
-  height: 100%;  
-  flex-shrink: 0;
+  width: 100%;
+  height: 450px;
+  flex: 0 0 450px;
+  overflow: hidden;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
 .storyImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+  display: block;
 }
-.storyBody { 
+
+  .storyBody {
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   padding: 1em 1.5em;
   background: var(--color-primary);
-  color: var(--color-white) ;
-  margin-top: -5px;
- }
- .storyBody p{
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.storyBody h3 {
+  min-height: 2.8em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.storyBody p {
   margin-top: 1em;
- }
- .storyActions{
-  width: 100%;
+   margin-bottom: 1em;
+  display: -webkit-box;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+  .storyActions {
   height: 50px;
+  min-height: 50px;
+  width: 100%;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
- }
-.storyBody button:first-child{
-   background: var(--color-secondary);
- }
-.storyBody button:first-child:hover{
-   background: var(--color-accent);
- }
-.viewAll{
+}
+ .storyActions button:first-child {
+    margin-right: 8px;
+    height: 50px;
+    background: var(--color-secondary);
+  } 
+  .storyActions button:first-child:hover{
+    background: var(--color-accent);
+  } 
+.storyActions .shareButton{
+  background: var(--color-white);
+  color: var(--color-black);
+  flex: 1;
+  height: 50px;
+  font-weight: 500;
+  border-radius: 8px; 
+  transition: all .2s ease;
+}
+.storyActions .shareButton:hover{
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.viewAll {
   margin: 0 auto;
   text-align: center;
   color: var(--color-white);
 }
+
+
 /* modal */
 .modalBackdrop { 
   position:fixed; 
@@ -319,7 +381,17 @@
   border-radius: 16px; 
   padding: 1.5em; 
   width: min(780px,92%); 
-  position: relative; 
+  position: relative;
+}
+.featureAvatarImg{
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.featureAvatarImg img{
+  width: 100%;
+  height: 100%;
 }
 .detailModal p{
   margin-top: 1em;
@@ -328,6 +400,7 @@
 }
 .detailModal .muted{
   margin-top: 2px;
+  color: var(--color-black);
 }
 .closeBtn { 
   position:absolute; 
@@ -386,12 +459,35 @@
   .treeSection,
   .timelineSection,
   .storiesSection {
-    padding: 0 2.5em;
+    padding: 0 2.5em 5em;
   }
        
   .storiesGrid{
-    gap: 1rem;
+    gap: 1.5rem;
     margin-bottom: -1em;
+    align-items: stretch;
+  }
+
+  .storyCard {
+    width: calc(50% - 0.75rem);
+    flex: 0 0 calc(50% - 0.75rem);
+  }
+
+  .storyHero {
+    height: 320px;
+    flex: 0 0 320px;
+  }
+
+  .storyActions {
+    gap: 8px;
+  }
+
+  .storyActions button:first-child {
+    margin-right: 4px;
+  }
+
+  .storyActions .shareButton {
+    min-width: 0;
   }
   .treeRow {
     flex-direction: column;
@@ -406,9 +502,6 @@
   }
   .timelineHoriz {
     padding-bottom: 0.5em;
-  }
-  .storyActions button{
-    width: fit-content;
   }
   .viewAll{
     margin-bottom: 4em;
@@ -445,7 +538,7 @@
   .treeSection,
   .timelineSection,
   .storiesSection {
-    padding: 2em;
+    padding: 2em 1.25em 5em;
   }
   .sectionTitle{
     text-align: center;
@@ -475,20 +568,44 @@
     align-items: center;
     text-align: center;
   }
-  .featureAvatar {
-    height: 90px;
-  }
+
   .timelineCard {
     min-width: 220px;
   }
+  
+  .storiesGrid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  
   .storyCard {
     width: 100%;
+    flex: 0 0 100%;
+    min-height: 520px;
   }
+  
+  .storyHero {
+    height: 300px;
+    flex: 0 0 300px;
+  }
+  
+  .storyBody {
+    padding: 1em;
+  }
+  
   .storyActions {
-    gap: 12px;
+    gap: 8px;
   }
+  
   .storyActions button {
     width: 30%;
+  }
+  .storyActions button:first-child {
+    margin-right: 0;
+  }
+  .storyActions .shareButton {
+    min-width: 0;
   }
   .detailModal {
     padding: 1.25em;

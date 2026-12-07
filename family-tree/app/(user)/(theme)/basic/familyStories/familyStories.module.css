@@ -58,65 +58,93 @@
   width: 100%;
   height: auto;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   gap: 1rem; 
   margin-top: 3em;
 }
-.storyCard { 
+
+ .storyCard {
   width: 32%;
-  height: 100%;
-  border-radius: 16px; 
-  overflow: hidden; 
-  border: 1px solid rgba(0,0,0,0.05);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.1); 
-  display: flex; 
-  flex-direction: column;
-  align-items: center;
-  justify-content: center; 
-  margin-bottom: 2em;
-  transition: all 0.3s ease;
+  height: auto;
+  flex: 0 0 32%;
+  border-radius: 16px;
+  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow:
     0 0 8px rgba(0, 0, 0, 0.15),
     0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2em;
+  transition: all 0.3s ease;
 }
 .storyCard:hover{
   background-origin: padding-box;
   box-shadow: 0 8px 24px rgba(0,0,0,0.1);
   transform: translateY(-4px);
 }
+
 .storyHero {
-  width: 100%;  
-  height: 100%;  
-  flex-shrink: 0;
+  width: 100%;
+  height: 250px;
+  flex: 0 0 400px;
+  overflow: hidden;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.storyImage{
+
+.storyImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+  display: block;
 }
-.storyBody { 
+
+  .storyBody {
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   padding: 1em 1.5em;
   background: var(--color-primary);
   color: var(--color-white);
-  margin-top: -5px;
- }
- .storyBody p{
-  margin-top: 1em; 
- }
- .storyActions{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.storyBody h3 {
+  min-height: 2.8em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.storyBody p {
+  margin-top: 1em;
+   margin-bottom: 1em;
+  display: -webkit-box;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+  .storyActions {
   height: 50px;
+  min-height: 50px;
   width: 100%;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between; 
- }
+  justify-content: space-between;
+}
  .storyActions button:first-child {
     margin-right: 8px;
     height: 50px;
@@ -147,13 +175,10 @@
   .storiesSection {
     padding: 0 2.5em;   
   }
-  .storyCard{
-    width: 45%;
-  }
-  .storyHero {
-    width: 100%;
-    height: 100%;
-  }
+  .storyCard {
+  width: 45%;
+  flex: 0 0 45%;
+}
   .storyActions .shareButton{
     margin-left: 8px;
   }
@@ -174,12 +199,11 @@
   .storiesSection {
     padding: 1.5em;
   }
-  .storyCard{
-    width: 100%;
-  }
-  .storyHero{
-    height: 100%;
-  }
+  .storyCard {
+  width: 100%;
+  flex: 0 0 100%;
+  height: 495px;
+}
   .storyActions {
     gap: 8px;
   }

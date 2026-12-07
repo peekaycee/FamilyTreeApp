@@ -14,6 +14,7 @@ interface MemberRow {
   id: string;
   name: string;
   role: string | null;
+  generation: number | null;
   avatar_url: string | null;
   avatar_path: string | null;
   created_at: string | null;
@@ -28,6 +29,67 @@ export default function FamilyMembersPage() {
   const [search, setSearch] = useState("");
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
   const gridRef = useRef<HTMLDivElement | null>(null);
+
+
+  // Helper Function
+  const getGenerationTitle = (
+    generation: number | null,
+    role: string | null
+    ): string => {
+    const gen = generation ?? 0;
+
+    const maleRoles = new Set([
+      "grandfather",
+      "father",
+      "son",
+      "brother",
+      "uncle",
+      "grandson",
+      "great-grandson",
+      "nephew",
+      "husband",
+    ]);
+
+    const femaleRoles = new Set([
+      "grandmother",
+      "mother",
+      "daughter",
+      "sister",
+      "aunt",
+      "granddaughter",
+      "great-granddaughter",
+      "niece",
+      "wife",
+    ]);
+
+    const normalizedRole = (role ?? "").toLowerCase();
+
+    const isMale = maleRoles.has(normalizedRole);
+    const isFemale = femaleRoles.has(normalizedRole);
+
+    // Preserve the original role if gender cannot be established.
+    if (!isMale && !isFemale) {
+      return role || "Family Member";
+    }
+
+    const gender = isMale ? "grandson" : "granddaughter";
+
+    // Generation 0 and 1 retain their existing descriptions.
+    if (gen <= 1) {
+      return role || "Family Member";
+    }
+
+    // Generation 2 = Grandson / Granddaughter
+    // Generation 3 = Great-grandson / Great-granddaughter
+    // Generation 4 = Great-great-grandson / Great-great-granddaughter
+
+    const greatPrefix = "great-".repeat(gen - 2);
+
+    return `${greatPrefix}${gender}`;
+    };
+
+
+
 
 
    /* ================= AUTH FETCH ================= */
@@ -188,8 +250,9 @@ export default function FamilyMembersPage() {
 
                 <div className={styles.cardBack}>
                   <h3>{m.name}</h3>
-                  <p>{m.role || "—"}</p>
-
+                  <p>{getGenerationTitle(m.generation, m.role).replace(/great/g, "great-")}</p>
+                  {/* <p>{getGenerationTitle(m.generation, m.role)}</p> */}
+                  {/* <p>Gen: {m.generation !== null ? m.generation : "—"}</p> */}
                   {/* Navigation button */}
                   <button
                     type="button"

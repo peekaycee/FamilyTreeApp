@@ -355,39 +355,6 @@ export default function Login() {
     }
   }
 
-  // return (
-  //   <section className={styles.authPage}>
-  //     <h1>Login</h1>
-
-  //     <form className={styles.form} onSubmit={handleSubmit}>
-  //       <input
-  //         type="text"
-  //         placeholder="Email"
-  //         value={email}
-  //         onChange={e => setEmail(e.target.value)}
-  //         autoFocus
-  //       />
-
-  //       <input
-  //         type="password"
-  //         placeholder="Password"
-  //         value={password}
-  //         onChange={e => setPassword(e.target.value)}
-  //       />
-
-  //       <button type="submit" disabled={loading}>
-  //         {loading ? 'Logging in…' : 'Login'}
-  //       </button>
-  //     </form>
-
-  //     <p className={styles.instruction}>
-  //       Don&apos;t have an account? <a href="/plans">Choose a plan | </a>
-  //       <a href="/password">Forgot password</a>
-  //     </p>
-  //   </section>
-  // )
-
-
   return (
   <AnimatePresence mode="wait">
     <motion.section

@@ -8,7 +8,7 @@ import Family16 from '../../../../../public/images/family16.png';
 import Family19 from '../../../../../public/images/family19.png';
 import Family25 from '../../../../../public/images/family25.png';
 import Family26 from '../../../../../public/images/family26.png';
-import Tree from '../../../../../public/images/tree.png';
+import FamilyTreeSection from "./FamilyTreeSection";
 
 import { motion } from 'framer-motion';
 
@@ -654,7 +654,7 @@ export default function HomePage() {
 
       {/* FAMILY TREE */}
       <section className={styles.tree}>
-        {/* the Tree image goes in here */}
+        <FamilyTreeSection />
       </section>
 
       {/* WHY CHOOSE FAMILY TREE */}
